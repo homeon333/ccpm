@@ -833,25 +833,25 @@
 
 							<div class="form-row">
 								<div class="form-group">
-									<label for="name">Name *</label>
+									<label for="name">Name <span style="color: #ed6647;">*</span></label>
 									<input type="text" name="name" id="name" required>
 								</div>
 
 								<div class="form-group">
-									<label for="email">Email *</label>
+									<label for="email">Email <span style="color: #ed6647;">*</span></label>
 									<input type="email" name="email" id="email" required>
 								</div>
 							</div>
 
 							<div class="form-row">
 								<div class="form-group">
-									<label for="phone">Phone</label>
-									<input type="tel" name="phone" id="phone">
+									<label for="phone">Phone <span style="color: #ed6647;">*</span></label>
+									<input type="tel" name="phone" id="phone" required>
 								</div>
 
 								<div class="form-group">
-									<label for="location">City</label>
-									<input type="text" name="location" id="location" placeholder="e.g. Raleigh, Cary, Apex">
+									<label for="location">Address <span style="color: #ed6647;">*</span></label>
+									<input type="text" name="location" id="location" placeholder="e.g. 123 Main St, Raleigh, NC" required>
 								</div>
 							</div>
 
@@ -886,6 +886,9 @@
 
 		<!-- Calendly Integration -->
 		<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async onerror="console.log('Calendly script failed to load')"></script>
+
+		<!-- Google Maps Places API -->
+		<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAbowrNqEmI3eKt_yZQzJbhN9niOlfZWV4&libraries=places&callback=initAutocomplete"></script>
 
 		<script>
 			// Test function availability immediately
@@ -1039,9 +1042,51 @@
 
 			function prevStep() {
 				// Hide step 2 and show step 1
-				document.getElementById('step2').classList.remove('active');
-				document.getElementById('step1').classList.add('active');
+				const step1 = document.getElementById('step1');
+				const step2 = document.getElementById('step2');
+				const formStart = document.getElementById('form-start');
+
+				if (step1 && step2) {
+					step2.classList.remove('active');
+					step1.classList.add('active');
+
+					// Scroll back to top of form
+					if (formStart) {
+						formStart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					}
+				}
 			}
+
+			// Make prevStep globally accessible
+			window.prevStep = prevStep;
+
+			// Initialize Google Maps Places Autocomplete
+			function initAutocomplete() {
+				const addressInput = document.getElementById('location');
+				if (addressInput && window.google && window.google.maps && window.google.maps.places) {
+					console.log('Initializing Google Maps autocomplete');
+					const autocomplete = new google.maps.places.Autocomplete(addressInput, {
+						componentRestrictions: { country: 'us' },
+						fields: ['formatted_address', 'address_components'],
+						types: ['address']
+					});
+
+					// Format address with city and state when place is selected
+					autocomplete.addListener('place_changed', function() {
+						const place = autocomplete.getPlace();
+						if (place.formatted_address) {
+							addressInput.value = place.formatted_address;
+							console.log('Address selected:', place.formatted_address);
+						}
+					});
+				} else {
+					console.log('Google Maps not ready, retrying...');
+					setTimeout(initAutocomplete, 500);
+				}
+			}
+
+			// Make initAutocomplete globally accessible for the Google Maps callback
+			window.initAutocomplete = initAutocomplete;
 
 			function openCalendly() {
 				console.log('openCalendly function called');

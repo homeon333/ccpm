@@ -1,9 +1,26 @@
 # Cloudflare Pages Redirects Configuration
 # Map subdirectory structure to Pages deployment
 
-# Main subdirectory redirect - preserve query parameters
-/raleigh/* https://a9de6306.home-on-raleigh.pages.dev/:splat 200
-/raleigh https://a9de6306.home-on-raleigh.pages.dev/ 200
+# SEO-optimized URL structure with service-specific pages
+/raleigh-remodeling/* https://a9de6306.home-on-raleigh.pages.dev/:splat 200
+/raleigh-remodeling https://a9de6306.home-on-raleigh.pages.dev/ 200
+
+# Service-specific landing pages
+/kitchen-remodeling-raleigh/* https://a9de6306.home-on-raleigh.pages.dev/kitchen-remodeling/:splat 200
+/kitchen-remodeling-raleigh https://a9de6306.home-on-raleigh.pages.dev/kitchen-remodeling/ 200
+
+/bathroom-renovation-raleigh/* https://a9de6306.home-on-raleigh.pages.dev/bathroom-renovation/:splat 200
+/bathroom-renovation-raleigh https://a9de6306.home-on-raleigh.pages.dev/bathroom-renovation/ 200
+
+/home-additions-raleigh/* https://a9de6306.home-on-raleigh.pages.dev/home-additions/:splat 200
+/home-additions-raleigh https://a9de6306.home-on-raleigh.pages.dev/home-additions/ 200
+
+/whole-home-remodeling-raleigh/* https://a9de6306.home-on-raleigh.pages.dev/whole-home-remodeling/:splat 200
+/whole-home-remodeling-raleigh https://a9de6306.home-on-raleigh.pages.dev/whole-home-remodeling/ 200
+
+# 301 Redirect old URLs to new SEO-optimized structure
+/raleigh/* /raleigh-remodeling/:splat 301
+/raleigh /raleigh-remodeling/ 301
 
 # Future location redirects (template for scaling)
 # /durham/* https://durham-landing.pages.dev/:splat 200
