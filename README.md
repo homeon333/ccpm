@@ -313,7 +313,7 @@ GitHub doesn't need to know HOW the work got done – just that it IS done.
 # Launch the swarm
 /pm:epic-start memory-system
 
-# Watch the magic
+# Watch it work
 # 12 agents working across 3 issues
 # All in: ../epic-memory-system/
 
